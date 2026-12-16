@@ -908,3 +908,91 @@ select.field-input option {
   padding-top: 1.25rem;
   margin-top: 2rem;
 }
+
+/* ---------------------------------------------------------------------------
+   Enlarged text on a phone. Every size here is in rem, so at 200% text the
+   paddings double too and squeeze the words out of their cards; section's
+   contain: paint then cuts them off. As with the compact header, the query is
+   in em against the container's own font size: it matches a 375px phone from
+   about 125% text up, and no phone of 320px or wider at 100%.
+--------------------------------------------------------------------------- */
+main {
+  container-type: inline-size;
+}
+
+@container (max-width: 19em) {
+  main > section[class],
+  main > nav[class] {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  main .glass-card {
+    padding: 1.25rem 0.75rem;
+  }
+
+  main h1,
+  main h2,
+  main h3,
+  main p,
+  main li,
+  main summary,
+  main label,
+  main button {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    hyphenate-limit-chars: 9 4 4;
+  }
+
+  /* Big type stops growing where its longest word would leave the screen. */
+  main .text-7xl,
+  main .text-5xl {
+    font-size: min(3rem, 18cqi);
+    line-height: 1.1;
+  }
+
+  main .text-4xl,
+  main .text-3xl,
+  main .legal-wrap .legal-document h1 {
+    font-size: min(1.875rem, 11cqi);
+    line-height: 1.2;
+  }
+
+  main .text-2xl,
+  main .legal-wrap .legal-document h2 {
+    font-size: min(1.5rem, 9.5cqi);
+    line-height: 1.25;
+  }
+
+  main .btn-primary {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  main .faq-q {
+    gap: 0.75rem;
+  }
+
+  main .faq-a {
+    padding-right: 0;
+  }
+
+  main .legal-wrap .table-of-contents {
+    padding: 1rem 0.75rem;
+  }
+
+  main .legal-wrap .legal-document .table-of-contents h2 {
+    font-size: min(1rem, 7cqi);
+  }
+
+  /* An inline-block that wraps puts its list number beside its last line. */
+  main .legal-wrap .table-of-contents a {
+    display: inline;
+  }
+}
+
+/* On a tablet with enlarged text the footer columns are narrower than the
+   email address. */
+footer a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}

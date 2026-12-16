@@ -103,13 +103,10 @@ three.
   `&referrer=utm_source%3Dodometer.pro%26utm_medium%3Dweb%26utm_campaign%3D<placement>`
   so Play Console attributes the install. A bare listing URL reports as organic
   and makes the site unmeasurable.
-- **The App Store badge points at the NeuEra developer page** until Odometer's own
-  listing is live. The URL is `APP_STORE_URL` in `scripts/build-pages.mjs`
-  (feeds the guide pages) and appears twice in `index.html` (hero, download
-  section). When App Store Connect shows the Apple ID, swap all three to
-  `https://apps.apple.com/app/id<APPLE_ID>` and add
-  `<meta name="apple-itunes-app" content="app-id=<APPLE_ID>">` to each page's
-  head for the Safari smart banner.
+- **The App Store link** is `APP_STORE_URL` in `scripts/build-pages.mjs`; `index.html`
+  and `support/index.html` carry pasted copies. The listing is live (checked
+  2026-12-16), so every page head also carries the `apple-itunes-app` tag for Safari's
+  banner.
 - **Images.** Full-resolution screenshot sources (1320x2868) live in
   `src/screens/<name>.png`; the deployed derivatives in `assets/screens/` are the
   generated `-320/-480/-640/-960.webp` and a `-640.png` fallback. Sources are
