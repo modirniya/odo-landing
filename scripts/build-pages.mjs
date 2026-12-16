@@ -24,11 +24,9 @@ import { fileURLToPath } from 'node:url'
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SITE = 'https://odometer.pro'
 
-// Store links. The App Store href is the NeuEra developer page until Odometer's
-// own listing is live — a badge that 404s is worse than one that lands on a
-// page listing the app. Swap in https://apps.apple.com/app/id<APPLE_ID> once
-// App Store Connect shows it (and update the two copies in index.html).
-export const APP_STORE_URL = 'https://apps.apple.com/us/developer/neuera-apps/id1895216844'
+// Store links. Guide pages write {{APP_STORE_URL}}; index.html and support/
+// carry pasted copies, so change those too.
+export const APP_STORE_URL = 'https://apps.apple.com/us/app/odo-mileage-expense-tracker/id6804341013'
 const PLAY_URL = 'https://play.google.com/store/apps/details?id=pro.odometer.android'
 
 // One Organization, identical on every page. index.html and support/ carry
@@ -47,7 +45,8 @@ const ORG = {
   },
   "email": "hello@neuera.app",
   "sameAs": [
-    "https://play.google.com/store/apps/details?id=pro.odometer.android"
+    "https://play.google.com/store/apps/details?id=pro.odometer.android",
+    "https://apps.apple.com/us/app/odo-mileage-expense-tracker/id6804341013"
   ],
   "contactPoint": {
     "@type": "ContactPoint",
@@ -68,7 +67,7 @@ const APP_STUB = {
   "name": "Odometer: Simple Mileage Tracking",
   "url": "https://odometer.pro/",
   "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Android"
+  "operatingSystem": "iOS, Android"
 }
 
 const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
