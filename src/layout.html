@@ -49,11 +49,29 @@
 
     <!-- Header -->
     <header class="site-header">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
-            <a href="{{BASE}}" class="flex items-center gap-3 min-w-0" aria-label="Odometer home">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-2 md:gap-6">
+            <a href="{{BASE}}" class="site-header-logo flex items-center gap-3 mr-auto md:mr-0" aria-label="Odometer home">
                 <img src="{{BASE}}assets/icon-64.png" srcset="{{BASE}}assets/icon-64.png 64w, {{BASE}}assets/icon-96.png 96w" sizes="32px" alt="" width="32" height="32" class="w-8 h-8 rounded-lg">
                 <span class="text-lg font-extrabold tracking-tight">Odo<span class="font-normal text-gray-400">meter</span></span>
             </a>
+
+            <!-- Phones: the same links behind a button. A <details> opens and
+                 closes without JavaScript, and its links are not focusable while
+                 it is shut. Hidden from md up, where the full nav below shows. -->
+            <details class="site-menu md:hidden">
+                <summary class="site-menu-toggle">
+                    <svg class="site-menu-icon-open" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                    <svg class="site-menu-icon-close" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                    <span class="sr-only">Menu</span>
+                </summary>
+                <nav class="site-menu-panel" aria-label="Site">
+                    <a href="{{BASE}}#features">Features</a>
+                    <a href="{{BASE}}#how">How it works</a>
+                    <a href="{{BASE}}#faq">FAQ</a>
+                    <a href="{{BASE}}support/">Support</a>
+                    <a href="{{BASE}}#download" class="site-menu-get">Get the app</a>
+                </nav>
+            </details>
 
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
                 <a href="{{BASE}}#features" class="hover:text-white transition-colors">Features</a>
@@ -62,7 +80,7 @@
                 <a href="{{BASE}}support/" class="hover:text-white transition-colors">Support</a>
             </nav>
 
-            <a href="{{BASE}}#download" class="btn-primary text-white text-sm font-semibold px-5 py-3 rounded-full flex-shrink-0">
+            <a href="{{BASE}}#download" class="site-header-cta btn-primary text-white text-sm font-semibold px-5 py-3 rounded-full flex-shrink-0">
                 Get the app
             </a>
         </div>
