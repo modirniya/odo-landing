@@ -56,8 +56,8 @@ function prepare(html, { url }) {
   body = body
     .replace(/https:\/\/legal\.neuera\.app\/odometer\/privacy\/?(?=["#])/gi, '/privacy/')
     .replace(/https:\/\/legal\.neuera\.app\/odometer\/terms\/?(?=["#])/gi, '/terms/')
-    .replace(/href="\/odometer\/privacy\/?"/gi, 'href="/privacy/"')
-    .replace(/href="\/odometer\/terms\/?"/gi, 'href="/terms/"')
+    .replace(/href="\/odometer\/privacy\/?(?=["#])/gi, 'href="/privacy/')
+    .replace(/href="\/odometer\/terms\/?(?=["#])/gi, 'href="/terms/')
 
   // Version-history links go back to the archive on the source site, where the
   // relative href actually resolves.
