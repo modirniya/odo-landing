@@ -162,7 +162,9 @@
                     Send it here &mdash; a human reads every message, and we reply to the address you give us.
                 </p>
                 <p class="text-gray-500 mb-12 max-w-2xl">
-                    Odometer has no accounts and no server, so there is nothing for us to look up on our side.
+                    Odometer works without an account. If you use Odo Cloud, we can see your account's email address
+                    and whether your subscription is active, but never your trips: they're encrypted on your phone
+                    before they leave it.
                     The more you can tell us about what you tapped and what happened, the faster this goes.
                 </p>
 
@@ -190,6 +192,7 @@
                                     <option value="feature">Feature request</option>
                                     <option value="data">Trips, import or export</option>
                                     <option value="privacy">Privacy or data question</option>
+                                    <option value="cloud">Odo Cloud</option>
                                     <option value="other">Something else</option>
                                 </select>
                             </div>
@@ -247,14 +250,14 @@
                             <summary class="faq-q">I lost my data / changed phone. Can you restore it?</summary>
                             <div class="faq-a">
                                 <p>
-                                    We can't, and we want to be straight about why: Odometer stores everything in a
-                                    database on your phone and has no server, so there is no copy of your trips
-                                    anywhere except the device. That is the same property that means we never see
-                                    your data &mdash; it cuts both ways.
+                                    Without Odo Cloud, we can't: everything lives in a database on your phone, so
+                                    there's no copy anywhere else. Export a CSV before you switch phones and import it
+                                    when you add the vehicle on the new one. Uninstalling the app deletes the database.
                                 </p>
                                 <p>
-                                    Export a CSV before you switch phones, and import it when you add the vehicle
-                                    on the new one. Uninstalling the app deletes the database.
+                                    With Odo Cloud, sign in on the new phone with the same account and enter your
+                                    recovery key (or scan it from your old phone under Settings &rarr; Odo Cloud &rarr;
+                                    Add a phone). Your log comes back on its own.
                                 </p>
                             </div>
                         </details>
@@ -281,10 +284,70 @@
                             </div>
                         </details>
                         <details class="faq-item">
+                            <summary class="faq-q">What is Odo Cloud?</summary>
+                            <div class="faq-a">
+                                <p>
+                                    An optional subscription that keeps your log in step across your phones and keeps
+                                    an encrypted copy if a phone is lost. Your trips are encrypted on your phone with a
+                                    key only you have; we store them but can't read them. Odometer itself stays free
+                                    and works fully without it.
+                                </p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary class="faq-q">I lost my Odo Cloud recovery key.</summary>
+                            <div class="faq-a">
+                                <p>
+                                    If you still have a phone signed in to Odo Cloud, open Settings &rarr; Odo Cloud
+                                    &rarr; Show recovery key, unlock your phone, and write it down again. If you've lost
+                                    the key and every phone, we can't recover your cloud copy: we never had the key,
+                                    which is what keeps your data private. You can still delete that account: sign in,
+                                    then tap Lost your key? &rarr; Delete account, and start again. Your phone's own log
+                                    is unaffected, and a CSV export is a good backup either way.
+                                </p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary class="faq-q">How do I cancel my Odo Cloud subscription?</summary>
+                            <div class="faq-a">
+                                <p>
+                                    Subscriptions are handled by the App Store or Google Play, not by us. iPhone:
+                                    Settings &rarr; your name &rarr; Subscriptions. Android: Play Store &rarr; profile
+                                    &rarr; Payments &amp; subscriptions &rarr; Subscriptions. You keep Odo Cloud until the
+                                    end of the period you've paid for. Settings &rarr; Odo Cloud &rarr; Manage
+                                    subscription opens the same page.
+                                </p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary class="faq-q">I subscribed on Android and use an iPhone too (or the other way round).</summary>
+                            <div class="faq-a">
+                                <p>
+                                    Sign in with the same account on both. One subscription covers every phone on that
+                                    account; don't buy it again.
+                                </p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary class="faq-q">How do I delete my Odo Cloud account?</summary>
+                            <div class="faq-a">
+                                <p>
+                                    In the app: Settings &rarr; Odo Cloud &rarr; Delete account. Without the app,
+                                    request it as described at
+                                    <a href="https://legal.neuera.app/odometer/delete-account/">legal.neuera.app/odometer/delete-account</a>.
+                                    Either way your account and your encrypted cloud copy are deleted for good; the log
+                                    on your phone stays. Deleting the account doesn't cancel a store subscription:
+                                    cancel it in the App Store or Google Play too.
+                                </p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
                             <summary class="faq-q">How do I request deletion of my personal data?</summary>
                             <div class="faq-a">
                                 <p>
                                     Uninstalling Odometer deletes it &mdash; there is nothing held on our side to delete.
+                                    If you use Odo Cloud, delete the account as described above; that removes
+                                    everything we hold for it.
                                     If you've ever given us your email &mdash; through this form or otherwise &mdash;
                                     write to us using the Privacy category above and we'll remove it. The full detail is in the
                                     <a href="../privacy/">privacy policy</a>.
