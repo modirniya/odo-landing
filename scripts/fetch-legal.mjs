@@ -30,7 +30,7 @@ const SOURCES = [
     title: 'Privacy Policy — Odometer',
     breadcrumb: 'Privacy Policy',
     description:
-      'How Odometer handles your data: local-only storage, no account, no cloud sync, and optional single location snapshots.',
+      'How Odometer handles your data: records stay on your phone, location is an optional single snapshot, and what applies if you turn on optional encrypted sync.',
   },
   {
     slug: 'terms',
@@ -58,6 +58,9 @@ function prepare(html, { url }) {
     .replace(/https:\/\/legal\.neuera\.app\/odometer\/terms\/?(?=["#])/gi, '/terms/')
     .replace(/href="\/odometer\/privacy\/?(?=["#])/gi, 'href="/privacy/')
     .replace(/href="\/odometer\/terms\/?(?=["#])/gi, 'href="/terms/')
+    // Any other root-relative path (e.g. /odometer/delete-account/) only exists
+    // on the source site.
+    .replace(/href="\/(?!\/|privacy\/|terms\/)/gi, `href="${LEGAL}/`)
 
   // Version-history links go back to the archive on the source site, where the
   // relative href actually resolves.
