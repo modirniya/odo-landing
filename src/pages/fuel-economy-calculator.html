@@ -1,0 +1,233 @@
+<!--meta
+{
+  "slug": "fuel-economy-calculator",
+  "breadcrumb": "Fuel economy calculator",
+  "heading": "Fuel economy calculator: L/100 km, km/L and mpg",
+  "title": "Fuel Economy Calculator: L/100 km, km/L, mpg (US and UK) — Odometer",
+  "description": "Work out your real fuel economy from two full fill-ups, convert L/100 km, km/L, US and UK mpg, and see fuel cost per distance. Free printable fuel log.",
+  "published": "2026-12-19",
+  "cta": {
+    "heading": "Let the app do the fill-up math",
+    "text": "Odometer pairs your fill-ups tank to tank, handles partial fills, and shows your economy in the unit you use. Free, no account needed."
+  },
+  "faq": [
+    {
+      "q": "How do I calculate my car's fuel economy?",
+      "a": "Fill the tank and note the odometer. Drive normally, then fill the tank again and note the odometer and how much fuel went in. Divide the distance by that fuel for km/L or mpg, or divide the fuel by the distance and multiply by 100 for L/100 km."
+    },
+    {
+      "q": "Why are UK and US mpg different?",
+      "a": "They use different gallons. A UK (imperial) gallon is 4.546 liters and a US gallon is 3.785 liters, so the same car shows about 20% more miles per gallon in UK figures than in US ones."
+    },
+    {
+      "q": "How do I convert L/100 km to mpg?",
+      "a": "Divide 235.2 by the L/100 km figure for US mpg, or 282.5 for UK mpg. The conversion works the other way round too: 235.2 divided by US mpg gives L/100 km."
+    },
+    {
+      "q": "What if I didn't fill the tank to full?",
+      "a": "Keep going until the next full fill-up, then add up all the fuel you put in since the last full tank, partial fills included, and use the distance between the two full fill-ups. A partial fill on its own gives a misleading figure."
+    }
+  ]
+}
+-->
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="max-w-3xl mx-auto px-6 pt-10">
+            <ol class="flex items-center gap-2 text-sm text-gray-500">
+                <li><a href="{{BASE}}" class="hover:text-gray-300 transition-colors">Odometer</a></li>
+                <li aria-hidden="true" class="text-gray-700">/</li>
+                <li class="text-gray-400" aria-current="page">Fuel economy calculator</li>
+            </ol>
+        </nav>
+
+        <article class="pt-8 pb-16 px-6 [overflow-wrap:anywhere]">
+            <div class="max-w-3xl mx-auto">
+                <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-6">
+                    Fuel economy calculator
+                </h1>
+                {{DATELINE}}
+                <p class="text-gray-400 text-xl leading-relaxed mb-10 max-w-2xl">
+                    Your car's real economy, from your own fill-ups, in L/100 km, km/L, US mpg or UK mpg.
+                </p>
+
+                <section class="glass-card rounded-[2rem] p-5 sm:p-8 md:p-12" aria-labelledby="fe-title">
+                    <h2 id="fe-title" class="text-2xl md:text-3xl font-bold mb-2">From a full tank to the next</h2>
+                    <p class="text-gray-400 mb-8">The distance between two full fill-ups, and all the fuel you added since the first of them.</p>
+                    <div class="grid gap-6 sm:grid-cols-2">
+                        <div>
+                            <label for="fe-dist" class="field-label">Distance driven</label>
+                            <div class="flex gap-3">
+                                <input id="fe-dist" type="number" inputmode="decimal" min="0" step="any" class="field-input" placeholder="e.g. 520">
+                                <select id="fe-dist-unit" class="field-input max-w-[7.5rem]" aria-label="Distance unit">
+                                    <option value="km">km</option>
+                                    <option value="mi">miles</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="fe-fuel" class="field-label">Fuel added</label>
+                            <div class="flex gap-3">
+                                <input id="fe-fuel" type="number" inputmode="decimal" min="0" step="any" class="field-input" placeholder="e.g. 38.5">
+                                <select id="fe-fuel-unit" class="field-input max-w-[9rem]" aria-label="Fuel unit">
+                                    <option value="l">liters</option>
+                                    <option value="usgal">US gal</option>
+                                    <option value="ukgal">UK gal</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="fe-price" class="field-label">Fuel price per <span id="fe-price-unit">liter</span> <span class="text-gray-500 font-normal">(optional)</span></label>
+                            <input id="fe-price" type="number" inputmode="decimal" min="0" step="0.001" class="field-input" placeholder="For the cost per distance">
+                        </div>
+                    </div>
+                    <output id="fe-out" for="fe-dist fe-fuel fe-price" aria-live="polite" class="calc-result">Enter the distance and the fuel.</output>
+                </section>
+
+                <section class="glass-card rounded-[2rem] p-5 sm:p-8 md:p-12 mt-10" aria-labelledby="cv-title">
+                    <h2 id="cv-title" class="text-2xl md:text-3xl font-bold mb-2">Convert a figure</h2>
+                    <p class="text-gray-400 mb-8">Already have a number from a brochure or a dashboard? Convert it.</p>
+                    <div class="flex gap-3 max-w-md">
+                        <input id="cv-val" type="number" inputmode="decimal" min="0" step="any" class="field-input" placeholder="e.g. 7.4" aria-label="Fuel economy figure">
+                        <select id="cv-unit" class="field-input max-w-[10rem]" aria-label="Unit of the figure">
+                            <option value="l100">L/100 km</option>
+                            <option value="kml">km/L</option>
+                            <option value="mpgus">mpg (US)</option>
+                            <option value="mpguk">mpg (UK)</option>
+                        </select>
+                    </div>
+                    <output id="cv-out" for="cv-val cv-unit" aria-live="polite" class="calc-result">Enter a figure to convert.</output>
+                </section>
+
+                <div class="glass-card rounded-[2rem] p-5 sm:p-8 md:p-12 mt-10 prose-odo">
+                    <h2>How to measure it: the full-tank method</h2>
+                    <ol>
+                        <li>Fill the tank until the pump clicks off. Write down the odometer reading.</li>
+                        <li>Drive as you normally do. If you top up in between, write down each amount.</li>
+                        <li>Fill up to full again. Write down the odometer and the fuel that went in.</li>
+                        <li>Distance = the second reading minus the first. Fuel = everything you added after the first fill, this one included.</li>
+                    </ol>
+                    <p>
+                        <strong>Example:</strong> 52,310 at the first full tank and 52,830 at the next is
+                        520 km. You added 38.5 liters. 520 &divide; 38.5 = 13.5 km/L, which is 7.4 L/100 km,
+                        31.8 US mpg or 38.2 UK mpg.
+                    </p>
+                    <p>
+                        One tank is a rough figure: the pump doesn't always click off at the same level, and
+                        one week of motorway driving isn't the same as one of school runs. An average over
+                        several tanks, weighted by distance, is what to trust.
+                    </p>
+
+                    <h2>The units, and how they convert</h2>
+                    <ul>
+                        <li><strong>L/100 km</strong>, used across most of Europe, Australia and Canada, is fuel per distance: <em>lower</em> is better.</li>
+                        <li><strong>km/L</strong>, common in parts of Asia and Latin America, is distance per fuel: higher is better.</li>
+                        <li><strong>mpg</strong> is miles per gallon: higher is better. The US gallon is 3.785 liters and the UK (imperial) gallon 4.546, so UK mpg reads about 20% higher for the same car.</li>
+                    </ul>
+                    <p>
+                        US mpg = 235.2 &divide; L/100 km. UK mpg = 282.5 &divide; L/100 km. km/L = 100 &divide;
+                        L/100 km.
+                    </p>
+
+                    <h2>Keep a fuel log</h2>
+                    <p>
+                        A fuel log turns these one-off sums into a trend, so you notice when economy drops,
+                        often the first sign of under-inflated tires or a fault. It is also a record of what
+                        the car costs to run.
+                    </p>
+                    <ul>
+                        <li><a href="{{BASE}}downloads/fuel-log-a4.pdf">Printable fuel log, A4 (PDF)</a></li>
+                        <li><a href="{{BASE}}downloads/fuel-log-letter.pdf">Printable fuel log, US Letter (PDF)</a></li>
+                        <li><a href="{{BASE}}downloads/fuel-log-template.csv" download>CSV template</a>: the Odometer app's expense format. Write the category as <code>fuel</code>, the cost in Amount, the fuel in Volume and the reading in Odometer, then import it when you add a vehicle.</li>
+                    </ul>
+                </div>
+
+                <!-- FAQ -->
+                <div class="glass-card rounded-[2rem] p-5 sm:p-8 md:p-12 mt-10">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-8">Common questions</h2>
+                    <div>
+                        <details class="faq-item">
+                            <summary class="faq-q">How do I calculate my car's fuel economy?</summary>
+                            <div class="faq-a">
+                                <p>Fill the tank and note the odometer. Drive normally, then fill the tank again and note the odometer and how much fuel went in. Divide the distance by that fuel for km/L or mpg, or divide the fuel by the distance and multiply by 100 for L/100 km.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary class="faq-q">Why are UK and US mpg different?</summary>
+                            <div class="faq-a">
+                                <p>They use different gallons. A UK (imperial) gallon is 4.546 liters and a US gallon is 3.785 liters, so the same car shows about 20% more miles per gallon in UK figures than in US ones.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary class="faq-q">How do I convert L/100 km to mpg?</summary>
+                            <div class="faq-a">
+                                <p>Divide 235.2 by the L/100 km figure for US mpg, or 282.5 for UK mpg. The conversion works the other way round too: 235.2 divided by US mpg gives L/100 km.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary class="faq-q">What if I didn't fill the tank to full?</summary>
+                            <div class="faq-a">
+                                <p>Keep going until the next full fill-up, then add up all the fuel you put in since the last full tank, partial fills included, and use the distance between the two full fill-ups. A partial fill on its own gives a misleading figure.</p>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                {{CTA}}
+
+                <p class="text-gray-500 text-sm mt-10">
+                    Related: <a href="{{BASE}}car-maintenance-log/" class="text-primary-400 hover:text-primary-300 underline underline-offset-2">car maintenance log</a>
+                    &middot;
+                    <a href="{{BASE}}odometer-calculator/" class="text-primary-400 hover:text-primary-300 underline underline-offset-2">odometer calculator</a>
+                </p>
+            </div>
+        </article>
+
+        <script>
+        (() => {
+            const $ = (id) => document.getElementById(id);
+            const KM_PER_MI = 1.609344, L = { l: 1, usgal: 3.785411784, ukgal: 4.54609 };
+            const val = (id) => { const v = $(id).value.trim(); if (v === '') return null; const n = Number(v); return Number.isFinite(n) && n >= 0 ? n : NaN; };
+            const fmt = (n, d) => n.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
+            const row = (l, v) => `<span class="calc-row"><span>${l}</span><strong>${v}</strong></span>`;
+            const set = (id, html, bad) => { $(id).innerHTML = html; $(id).classList.toggle('calc-result--bad', !!bad); };
+            const fuelWord = { l: 'liter', usgal: 'US gallon', ukgal: 'UK gallon' };
+
+            // All four units from km per liter.
+            const all = (kml) => row('L/100 km', fmt(100 / kml, 1)) + row('km/L', fmt(kml, 1)) +
+                row('mpg (US)', fmt(kml * L.usgal / KM_PER_MI, 1)) + row('mpg (UK)', fmt(kml * L.ukgal / KM_PER_MI, 1));
+
+            function economy() {
+                $('fe-price-unit').textContent = fuelWord[$('fe-fuel-unit').value];
+                const d = val('fe-dist'), f = val('fe-fuel'), p = val('fe-price');
+                if (d === null || f === null) return set('fe-out', 'Enter the distance and the fuel.');
+                if (Number.isNaN(d) || Number.isNaN(f) || d === 0 || f === 0) return set('fe-out', 'Distance and fuel must be more than 0.', true);
+                const km = $('fe-dist-unit').value === 'km' ? d : d * KM_PER_MI;
+                const liters = f * L[$('fe-fuel-unit').value];
+                let html = all(km / liters);
+                if (p !== null && !Number.isNaN(p) && p > 0) {
+                    const perUnit = f * p / d;
+                    html += $('fe-dist-unit').value === 'km'
+                        ? row('Fuel cost per 100 km', fmt(perUnit * 100, 2))
+                        : row('Fuel cost per mile', fmt(perUnit, 3));
+                }
+                set('fe-out', html);
+            }
+
+            function convert() {
+                const v = val('cv-val');
+                if (v === null) return set('cv-out', 'Enter a figure to convert.');
+                if (Number.isNaN(v) || v === 0) return set('cv-out', 'Enter a figure above 0.', true);
+                const u = $('cv-unit').value;
+                const kml = u === 'l100' ? 100 / v : u === 'kml' ? v : u === 'mpgus' ? v * KM_PER_MI / L.usgal : v * KM_PER_MI / L.ukgal;
+                set('cv-out', all(kml));
+            }
+
+            // Sensible units for the visitor's region; they can change them.
+            const region = (navigator.language || '').split('-')[1] || '';
+            if (region === 'US') { $('fe-dist-unit').value = 'mi'; $('fe-fuel-unit').value = 'usgal'; $('cv-unit').value = 'mpgus'; }
+            else if (region === 'GB') { $('fe-dist-unit').value = 'mi'; $('fe-fuel-unit').value = 'l'; $('cv-unit').value = 'mpguk'; }
+
+            document.querySelectorAll('#fe-dist, #fe-fuel, #fe-price, #fe-dist-unit, #fe-fuel-unit').forEach((el) => { el.addEventListener('input', economy); el.addEventListener('change', economy); });
+            document.querySelectorAll('#cv-val, #cv-unit').forEach((el) => { el.addEventListener('input', convert); el.addEventListener('change', convert); });
+            economy(); convert();
+        })();
+        </script>

@@ -170,6 +170,29 @@ function dateline(meta) {
   return `<p class="text-sm text-gray-500 mb-8"><time datetime="${meta.published}">Published ${fmtDate(meta.published)}</time>${updated} &middot; by ${ORG.name}</p>`
 }
 
+/**
+ * The download card at the foot of a guide. A fragment writes {{CTA}} and may
+ * set meta.cta = { heading, text } to change the words; the badges and their
+ * tokens are filled in by the replacements that follow.
+ */
+function cta(meta) {
+  const heading = meta.cta?.heading || 'Keep the log on your phone'
+  const text = meta.cta?.text || 'Odometer is a free mileage log: type the reading, and it does the arithmetic. No account needed. On the App Store and Google Play.'
+  return `<!-- CTA -->
+                <div class="glass-card rounded-[2rem] p-5 sm:p-8 md:p-12 mt-10 text-center">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4">${heading}</h2>
+                    <p class="text-gray-400 mb-8 max-w-xl mx-auto">${text}</p>
+                    <div class="flex flex-wrap items-center justify-center gap-4">
+                    <a href="{{APP_STORE_URL}}" target="_blank" rel="noopener noreferrer" class="inline-block transition-transform duration-300 hover:scale-[1.02]" aria-label="Odometer on the App Store">
+                    <img src="{{BASE}}assets/app-store-badge.svg" alt="Download on the App Store" width="119.66" height="40" class="h-auto w-[214px]" loading="lazy" decoding="async">
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=pro.odometer.android&amp;referrer=utm_source%3Dodometer.pro%26utm_medium%3Dweb%26utm_campaign%3D{{PLAY_CAMPAIGN}}" target="_blank" rel="noopener noreferrer" class="inline-block transition-transform duration-300 hover:scale-[1.02]" aria-label="Get Odometer on Google Play">
+                    <img src="{{BASE}}assets/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" class="h-auto w-[240px]" loading="lazy" decoding="async">
+                </a>
+                    </div>
+                </div>`
+}
+
 /** article:* Open Graph properties — Facebook/LinkedIn read these, not JSON-LD. */
 function articleMeta(meta) {
   return [
@@ -210,6 +233,7 @@ for (const file of files) {
     .replaceAll('{{BODY}}', () => body)
     // After BODY — the token lives inside the fragment.
     .replaceAll('{{DATELINE}}', () => (meta.published ? dateline(meta) : ''))
+    .replaceAll('{{CTA}}', () => cta(meta))
     .replaceAll('{{APP_STORE_URL}}', () => APP_STORE_URL)
     // Play referrer campaign is per page so Play Console shows which guide
     // produced the install.
