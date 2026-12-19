@@ -1,0 +1,151 @@
+<!--meta
+{
+  "slug": "mileage-log-template",
+  "breadcrumb": "Free printable mileage log",
+  "heading": "Free printable mileage log (A4 and Letter, km or miles)",
+  "title": "Free Printable Mileage Log: PDF and CSV, A4 or Letter — Odometer",
+  "description": "Download a free printable mileage log in A4 or US Letter, for kilometers or miles, plus a CSV template. What to write in each column, and how to total it.",
+  "published": "2026-12-19",
+  "cta": {
+    "heading": "Rather not carry paper?",
+    "text": "Odometer keeps the same log on your phone, works out each distance and your business percentage, and exports to CSV or PDF. Free, no account needed."
+  },
+  "faq": [
+    {
+      "q": "What should a mileage log include?",
+      "a": "For each trip: the date, the odometer reading at the start and the end (or the distance), whether it was business or personal, and where you went and why. Add the readings at the start and end of the year, so the total distance can be worked out."
+    },
+    {
+      "q": "Is a handwritten mileage log acceptable?",
+      "a": "Generally, yes. Tax authorities and employers care that the log is complete and was kept at the time, not whether it is on paper or in an app. Write in pen, and do not leave gaps you fill in later."
+    },
+    {
+      "q": "Can I use this log in kilometers?",
+      "a": "Yes. Tick km or mi at the top of the sheet and use the unit your odometer shows. The arithmetic is the same either way."
+    },
+    {
+      "q": "How do I import the CSV template into the Odometer app?",
+      "a": "Fill in one row per trip with dates as YYYY-MM-DD, the purpose as business or personal, and a distance equal to the end reading minus the start reading. Then, in the app, add a vehicle and choose Import CSV."
+    }
+  ]
+}
+-->
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="max-w-3xl mx-auto px-6 pt-10">
+            <ol class="flex items-center gap-2 text-sm text-gray-500">
+                <li><a href="{{BASE}}" class="hover:text-gray-300 transition-colors">Odometer</a></li>
+                <li aria-hidden="true" class="text-gray-700">/</li>
+                <li class="text-gray-400" aria-current="page">Free printable mileage log</li>
+            </ol>
+        </nav>
+
+        <article class="pt-8 pb-16 px-6 [overflow-wrap:anywhere]">
+            <div class="max-w-3xl mx-auto">
+                <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-6">
+                    Free printable mileage log
+                </h1>
+                {{DATELINE}}
+                <p class="text-gray-400 text-xl leading-relaxed mb-10 max-w-2xl">
+                    A one-page log with 24 trips per sheet, for kilometers or miles, in A4 or US Letter.
+                    No sign-up: download and print.
+                </p>
+
+                <div class="glass-card rounded-[2rem] p-5 sm:p-8 md:p-12">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-6">Download</h2>
+                    <div class="grid gap-4 sm:grid-cols-3">
+                        <a href="{{BASE}}downloads/mileage-log-a4.pdf" class="btn-primary text-white text-center font-semibold px-5 py-4 rounded-2xl">PDF, A4</a>
+                        <a href="{{BASE}}downloads/mileage-log-letter.pdf" class="btn-primary text-white text-center font-semibold px-5 py-4 rounded-2xl">PDF, US Letter</a>
+                        <a href="{{BASE}}downloads/mileage-log-template.csv" download class="text-center font-semibold px-5 py-4 rounded-2xl border border-white/15 hover:border-white/30 transition-colors">CSV template</a>
+                    </div>
+                    <p class="text-gray-500 text-sm mt-6">
+                        The CSV opens in Excel, Numbers or Google Sheets, and its columns match what the
+                        Odometer app imports.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-[2rem] p-5 sm:p-8 md:p-12 mt-10 prose-odo">
+                    <h2>What goes in each column</h2>
+                    <ul>
+                        <li><strong>Date:</strong> the day of the trip.</li>
+                        <li><strong>Start reading</strong> and <strong>End reading:</strong> the odometer (ODO) as you set off and as you arrive. Use whole numbers. See <a href="{{BASE}}what-is-an-odometer/">how to read an odometer</a> if your dashboard has a trip meter too.</li>
+                        <li><strong>Distance:</strong> end reading minus start reading.</li>
+                        <li><strong>Business / Personal:</strong> B or P. Log personal trips too if you want the sheet to account for every mile or kilometer.</li>
+                        <li><strong>Destination and reason:</strong> where you went and why, specific enough that someone else would understand it later: &ldquo;Client visit, Harbour St office&rdquo;, not &ldquo;work&rdquo;.</li>
+                    </ul>
+                    <p>
+                        Across the top, write the vehicle, its plate and the period the sheet covers, and
+                        tick km or mi.
+                    </p>
+
+                    <h2>Totaling a sheet</h2>
+                    <ol>
+                        <li>Add up the Distance column: that is the sheet's total distance.</li>
+                        <li>Add up the distance of the business rows: the business distance.</li>
+                        <li>Business % = business distance &divide; total distance &times; 100. The <a href="{{BASE}}business-use-percentage-calculator/">business-use calculator</a> does it for you.</li>
+                    </ol>
+                    <p>
+                        For a year's figures, also write down the odometer on the first and last day of the
+                        year. The difference is the total the vehicle covered, including any trips you did
+                        not log.
+                    </p>
+
+                    <h2>Tips for a log that holds up</h2>
+                    <ul>
+                        <li><strong>Write it at the time.</strong> Keep the sheet in the car and fill in the reading before you drive off. A log rebuilt at the end of the year is easy to doubt.</li>
+                        <li><strong>Use pen, and don't leave gaps.</strong> Cross out a mistake with one line rather than erasing it.</li>
+                        <li><strong>Keep every sheet</strong>, with fuel and service receipts for the same period. Each country sets how long records must be kept; check yours.</li>
+                        <li><strong>One vehicle per sheet.</strong> Readings from two cars on one page can't be checked against each other.</li>
+                    </ul>
+
+                    <h2>Using the CSV template</h2>
+                    <p>
+                        The CSV has the columns <code>Date, Start Odometer, End Odometer, Distance, Purpose, Note</code>.
+                        To import it into the Odometer app, write dates as <code>YYYY-MM-DD</code>, the purpose as
+                        <code>business</code> or <code>personal</code>, and make Distance equal End Odometer minus
+                        Start Odometer. Then add a vehicle in the app and choose Import CSV: you see a preview,
+                        with any row that doesn't fit, before anything is saved.
+                    </p>
+                </div>
+
+                <!-- FAQ -->
+                <div class="glass-card rounded-[2rem] p-5 sm:p-8 md:p-12 mt-10">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-8">Common questions</h2>
+                    <div>
+                        <details class="faq-item">
+                            <summary class="faq-q">What should a mileage log include?</summary>
+                            <div class="faq-a">
+                                <p>For each trip: the date, the odometer reading at the start and the end (or the distance), whether it was business or personal, and where you went and why. Add the readings at the start and end of the year, so the total distance can be worked out.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary class="faq-q">Is a handwritten mileage log acceptable?</summary>
+                            <div class="faq-a">
+                                <p>Generally, yes. Tax authorities and employers care that the log is complete and was kept at the time, not whether it is on paper or in an app. Write in pen, and do not leave gaps you fill in later.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary class="faq-q">Can I use this log in kilometers?</summary>
+                            <div class="faq-a">
+                                <p>Yes. Tick km or mi at the top of the sheet and use the unit your odometer shows. The arithmetic is the same either way.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary class="faq-q">How do I import the CSV template into the Odometer app?</summary>
+                            <div class="faq-a">
+                                <p>Fill in one row per trip with dates as YYYY-MM-DD, the purpose as business or personal, and a distance equal to the end reading minus the start reading. Then, in the app, add a vehicle and choose Import CSV.</p>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                {{CTA}}
+
+                <p class="text-gray-500 text-sm mt-10">
+                    Related: <a href="{{BASE}}business-use-percentage-calculator/" class="text-primary-400 hover:text-primary-300 underline underline-offset-2">business-use percentage calculator</a>
+                    &middot;
+                    <a href="{{BASE}}car-maintenance-log/" class="text-primary-400 hover:text-primary-300 underline underline-offset-2">car maintenance log</a>
+                    &middot;
+                    <a href="{{BASE}}mileage-log-for-taxes/" class="text-primary-400 hover:text-primary-300 underline underline-offset-2">how to keep a mileage log</a>
+                </p>
+            </div>
+        </article>
