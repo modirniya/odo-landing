@@ -1,6 +1,6 @@
-# Odometer Landing Page
+# Odo Landing Page
 
-Marketing site for **Odometer: Simple Mileage Tracking**, live at
+Marketing site for **Odo: Mileage & Expense Tracker**, live at
 [odometer.pro](https://odometer.pro/). Static HTML on GitHub Pages, deployed from
 `main` at the repo root.
 
@@ -64,7 +64,7 @@ src/screens/                        full-size screenshot sources (not deployed)
    <!--meta
    {
      "slug": "my-page",
-     "title": "Page title — Odometer",
+     "title": "Page title — Odo",
      "description": "Meta description.",
      "heading": "H1 text",
      "breadcrumb": "Short label",
@@ -128,14 +128,14 @@ Kalum and Play Lounge use. The sending app is identified by the `app` field:
 ```
 POST https://n8n.neuera.app/webhook/support-playlounge
 {
-  "app": "odometer",          // <- Odometer's tag
+  "app": "odometer",          // <- Odo's tag
   "name", "email", "category", "device", "message",
   "honeypot", "userAgent", "timestamp"
 }
 ```
 
 The endpoint is named after the first app that used it; the `app` field is what
-routes it. If Odometer ever needs its own webhook, change `WEBHOOK_URL` and `APP_TAG`
+routes it. If Odo ever needs its own webhook, change `WEBHOOK_URL` and `APP_TAG`
 together at the bottom of `support/index.html`.
 
 ## Known gaps
