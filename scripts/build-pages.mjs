@@ -34,7 +34,7 @@ const PLAY_URL = 'https://play.google.com/store/apps/details?id=pro.odometer.and
 const ORG = {
   "@type": "Organization",
   "@id": "https://odometer.pro/#organization",
-  "name": "Odometer",
+  "name": "Odo",
   "legalName": "NeuEra Apps LLC",
   "parentOrganization": {
     "@type": "Organization",
@@ -70,7 +70,8 @@ const ORG = {
 const APP_STUB = {
   "@type": "MobileApplication",
   "@id": "https://odometer.pro/#app",
-  "name": "Odometer: Simple Mileage Tracking",
+  "name": "Odo: Mileage & Expense Tracker",
+          "alternateName": "Odometer",
   "url": "https://odometer.pro/",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "iOS, Android"
@@ -97,7 +98,7 @@ function splitFragment(raw, file) {
   for (const key of ['slug', 'title', 'description']) {
     if (!meta[key]) throw new Error(`${file}: meta is missing "${key}"`)
   }
-  if (!meta.noindex && meta.jsonld !== 'minimal' && !meta.published) throw new Error(`${file}: indexable pages need "published" (YYYY-MM-DD)`)
+  if (!meta.noindex && !['minimal', 'about'].includes(meta.jsonld) && !meta.published) throw new Error(`${file}: indexable pages need "published" (YYYY-MM-DD)`)
   const body = raw.slice(match[0].length).trimEnd()
   // Every FAQ entry must exist verbatim in the visible markup — schema with
   // no visible counterpart is treated as spam. Fail the build on drift.
@@ -122,7 +123,7 @@ function structuredData(meta, canonical) {
   const crumbs = {
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Odometer', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 1, name: 'Odo', item: `${SITE}/` },
       { '@type': 'ListItem', position: 2, name: meta.breadcrumb || meta.heading || meta.title, item: canonical },
     ],
   }
@@ -130,6 +131,21 @@ function structuredData(meta, canonical) {
   // a breadcrumb.
   if (meta.jsonld === 'minimal') {
     const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': [ORG, crumbs] }, null, 2)
+    return `    <script type="application/ld+json">\n${json}\n    </script>`
+  }
+  // The about page describes the app and its maker; it is not an Article.
+  if (meta.jsonld === 'about') {
+    const page = {
+      '@type': 'AboutPage',
+      '@id': `${canonical}#page`,
+      url: canonical,
+      name: meta.title,
+      description: meta.description,
+      inLanguage: 'en',
+      about: { '@id': `${SITE}/#app` },
+      publisher: { '@id': 'https://legal.neuera.app/#organization' },
+    }
+    const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': [page, ORG, APP_STUB, crumbs] }, null, 2)
     return `    <script type="application/ld+json">\n${json}\n    </script>`
   }
   const graph = [
@@ -183,16 +199,16 @@ function dateline(meta) {
  */
 function cta(meta) {
   const heading = meta.cta?.heading || 'Keep the log on your phone'
-  const text = meta.cta?.text || 'Odometer is a free mileage log: type the reading, and it does the arithmetic. No account needed. On the App Store and Google Play.'
+  const text = meta.cta?.text || 'Odo is a free mileage log: type the reading, and it does the arithmetic. No account needed. On the App Store and Google Play.'
   return `<!-- CTA -->
                 <div class="glass-card rounded-[2rem] p-5 sm:p-8 md:p-12 mt-10 text-center">
                     <h2 class="text-2xl md:text-3xl font-bold mb-4">${heading}</h2>
                     <p class="text-gray-400 mb-8 max-w-xl mx-auto">${text}</p>
                     <div class="flex flex-wrap items-center justify-center gap-4">
-                    <a href="{{APP_STORE_URL}}" target="_blank" rel="noopener noreferrer" class="inline-block transition-transform duration-300 hover:scale-[1.02]" aria-label="Odometer on the App Store">
+                    <a href="{{APP_STORE_URL}}" target="_blank" rel="noopener noreferrer" class="inline-block transition-transform duration-300 hover:scale-[1.02]" aria-label="Odo on the App Store">
                     <img src="{{BASE}}assets/app-store-badge.svg" alt="Download on the App Store" width="119.66" height="40" class="h-auto w-[214px]" loading="lazy" decoding="async">
                 </a>
-                <a href="https://play.google.com/store/apps/details?id=pro.odometer.android&amp;referrer=utm_source%3Dodometer.pro%26utm_medium%3Dweb%26utm_campaign%3D{{PLAY_CAMPAIGN}}" target="_blank" rel="noopener noreferrer" class="inline-block transition-transform duration-300 hover:scale-[1.02]" aria-label="Get Odometer on Google Play">
+                <a href="https://play.google.com/store/apps/details?id=pro.odometer.android&amp;referrer=utm_source%3Dodometer.pro%26utm_medium%3Dweb%26utm_campaign%3D{{PLAY_CAMPAIGN}}" target="_blank" rel="noopener noreferrer" class="inline-block transition-transform duration-300 hover:scale-[1.02]" aria-label="Get Odo on Google Play">
                     <img src="{{BASE}}assets/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" class="h-auto w-[240px]" loading="lazy" decoding="async">
                 </a>
                     </div>
