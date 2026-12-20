@@ -1,0 +1,191 @@
+<!--meta
+{
+  "slug": "business-use-percentage-calculator",
+  "breadcrumb": "Business-use percentage calculator",
+  "heading": "Business-use percentage calculator",
+  "title": "Business Use Percentage of a Vehicle: Calculator — Odo",
+  "description": "Work out what share of your driving was for business: business distance ÷ total distance. Free calculator in miles or km, plus the business share of costs.",
+  "published": "2026-12-19",
+  "faq": [
+    {
+      "q": "How do you calculate the business use percentage of a vehicle?",
+      "a": "Divide the distance you drove for business by the total distance the vehicle covered in the same period, then multiply by 100. If the car covered 18,000 and 7,200 of that was business, business use is 40%."
+    },
+    {
+      "q": "Where does the total distance come from?",
+      "a": "From the odometer: the reading at the end of the period minus the reading at the start. That is why many record-keeping rules ask for the odometer reading on the first and last day of the year, not only the readings for business trips."
+    },
+    {
+      "q": "Does commuting count as business use?",
+      "a": "In many countries, driving between home and a regular workplace does not count as business, but the rules differ from place to place and from job to job. Check what your tax authority or employer counts before you split your trips."
+    },
+    {
+      "q": "Can I estimate my business percentage from a few weeks of records?",
+      "a": "Some tax authorities accept a log kept for a representative sample period and then applied to the whole year; many want the whole year. Check the rule where you file. Either way, the calculation is the same."
+    }
+  ]
+}
+-->
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="max-w-3xl mx-auto px-6 pt-10">
+            <ol class="flex items-center gap-2 text-sm text-gray-500">
+                <li><a href="{{BASE}}" class="hover:text-gray-300 transition-colors">Odo</a></li>
+                <li aria-hidden="true" class="text-gray-700">/</li>
+                <li class="text-gray-400" aria-current="page">Business-use percentage calculator</li>
+            </ol>
+        </nav>
+
+        <article class="pt-8 pb-16 px-6 [overflow-wrap:anywhere]">
+            <div class="max-w-3xl mx-auto">
+                <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-6">
+                    Business-use percentage calculator
+                </h1>
+                {{DATELINE}}
+                <p class="text-gray-400 text-xl leading-relaxed mb-10 max-w-2xl">
+                    What share of your driving was for work? The same arithmetic applies whatever
+                    country you file in, and it works in miles or kilometers.
+                </p>
+
+                <section class="glass-card rounded-[2rem] p-5 sm:p-8 md:p-12" aria-labelledby="bu-title">
+                    <h2 id="bu-title" class="text-2xl md:text-3xl font-bold mb-2">Your numbers</h2>
+                    <p class="text-gray-400 mb-8">Use the same period for both distances, usually a tax year.</p>
+                    <div class="grid gap-6 sm:grid-cols-2">
+                        <div>
+                            <label for="bu-start" class="field-label">Odometer at the start of the period</label>
+                            <input id="bu-start" type="number" inputmode="numeric" min="0" step="1" class="field-input" placeholder="e.g. 41200">
+                        </div>
+                        <div>
+                            <label for="bu-end" class="field-label">Odometer at the end of the period</label>
+                            <input id="bu-end" type="number" inputmode="numeric" min="0" step="1" class="field-input" placeholder="e.g. 59200">
+                        </div>
+                        <div>
+                            <label for="bu-total" class="field-label">Or: total distance in the period</label>
+                            <input id="bu-total" type="number" inputmode="numeric" min="0" step="1" class="field-input" placeholder="Filled from the readings">
+                        </div>
+                        <div>
+                            <label for="bu-business" class="field-label">Business distance in the period</label>
+                            <input id="bu-business" type="number" inputmode="numeric" min="0" step="1" class="field-input" placeholder="e.g. 7200">
+                            <span class="field-hint">The total of your business trips from your log.</span>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="bu-costs" class="field-label">Total car costs in the period <span class="text-gray-500 font-normal">(optional)</span></label>
+                            <input id="bu-costs" type="number" inputmode="decimal" min="0" step="0.01" class="field-input" placeholder="Fuel, insurance, repairs, ...">
+                        </div>
+                    </div>
+                    <output id="bu-out" for="bu-start bu-end bu-total bu-business bu-costs" aria-live="polite" class="calc-result">Enter the total and the business distance.</output>
+                </section>
+
+                <div class="glass-card rounded-[2rem] p-5 sm:p-8 md:p-12 mt-10 prose-odo">
+                    <h2>The formula</h2>
+                    <p>
+                        <strong>Business use % = business distance &divide; total distance &times; 100</strong>
+                    </p>
+                    <p>
+                        Total distance is everything the vehicle covered in the period, business and
+                        personal: the odometer reading at the end minus the reading at the start. Business
+                        distance is the sum of the trips you drove for work, taken from your log.
+                    </p>
+                    <p>
+                        <strong>Example:</strong> the odometer read 41,200 on the first day of the year and
+                        59,200 on the last, so the car covered 18,000. Your log shows 7,200 of business
+                        driving. 7,200 &divide; 18,000 &times; 100 = <strong>40%</strong>.
+                    </p>
+
+                    <h2>What the percentage is used for</h2>
+                    <p>
+                        Where a tax system lets you claim the actual costs of a vehicle used partly for
+                        work, the business share is usually the claimable part: 40% business use means
+                        40% of the running costs. If the car cost 6,000 to run that year, the business
+                        share is 2,400. Employers use the same split for company cars and allowances.
+                    </p>
+                    <p>
+                        Which costs count, which journeys count as business (commuting often does not),
+                        and whether you may use a per-distance rate instead are all set country by country.
+                        This page only does the arithmetic. Check your tax authority's rules, or ask an
+                        accountant, before you file.
+                    </p>
+
+                    <h2>The records that back it up</h2>
+                    <ul>
+                        <li><strong>Odometer readings</strong> at the start and end of the period, with dates. Without them there is no total to divide by.</li>
+                        <li><strong>A log of business trips:</strong> date, start and end reading (or distance), and the reason for the trip.</li>
+                        <li><strong>Records kept at the time</strong>, not rebuilt months later. A log written as you go is far more convincing.</li>
+                    </ul>
+                    <p>
+                        A <a href="{{BASE}}mileage-log-template/">printable mileage log</a> covers all three.
+                        The Odo app keeps the same records on your phone and shows your business
+                        percentage as you go.
+                    </p>
+                </div>
+
+                <!-- FAQ -->
+                <div class="glass-card rounded-[2rem] p-5 sm:p-8 md:p-12 mt-10">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-8">Common questions</h2>
+                    <div>
+                        <details class="faq-item">
+                            <summary class="faq-q">How do you calculate the business use percentage of a vehicle?</summary>
+                            <div class="faq-a">
+                                <p>Divide the distance you drove for business by the total distance the vehicle covered in the same period, then multiply by 100. If the car covered 18,000 and 7,200 of that was business, business use is 40%.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary class="faq-q">Where does the total distance come from?</summary>
+                            <div class="faq-a">
+                                <p>From the odometer: the reading at the end of the period minus the reading at the start. That is why many record-keeping rules ask for the odometer reading on the first and last day of the year, not only the readings for business trips.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary class="faq-q">Does commuting count as business use?</summary>
+                            <div class="faq-a">
+                                <p>In many countries, driving between home and a regular workplace does not count as business, but the rules differ from place to place and from job to job. Check what your tax authority or employer counts before you split your trips.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary class="faq-q">Can I estimate my business percentage from a few weeks of records?</summary>
+                            <div class="faq-a">
+                                <p>Some tax authorities accept a log kept for a representative sample period and then applied to the whole year; many want the whole year. Check the rule where you file. Either way, the calculation is the same.</p>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                {{CTA}}
+
+                <p class="text-gray-500 text-sm mt-10">
+                    Related: <a href="{{BASE}}mileage-log-template/" class="text-primary-400 hover:text-primary-300 underline underline-offset-2">printable mileage log</a>
+                    &middot;
+                    <a href="{{BASE}}odometer-calculator/" class="text-primary-400 hover:text-primary-300 underline underline-offset-2">odometer calculator</a>
+                    &middot;
+                    <a href="{{BASE}}mileage-log-for-taxes/" class="text-primary-400 hover:text-primary-300 underline underline-offset-2">how to keep a mileage log</a>
+                </p>
+            </div>
+        </article>
+
+        <script>
+        (() => {
+            const $ = (id) => document.getElementById(id);
+            const val = (id) => { const v = $(id).value.trim(); if (v === '') return null; const n = Number(v); return Number.isFinite(n) && n >= 0 ? n : NaN; };
+            const fmt = (n, d = 0) => n.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
+            const row = (l, v) => `<span class="calc-row"><span>${l}</span><strong>${v}</strong></span>`;
+            const show = (html, bad) => { $('bu-out').innerHTML = html; $('bu-out').classList.toggle('calc-result--bad', !!bad); };
+            let totalTouched = false;
+            $('bu-total').addEventListener('input', () => { totalTouched = $('bu-total').value.trim() !== ''; });
+
+            function run() {
+                const s = val('bu-start'), e = val('bu-end');
+                if (!totalTouched && s !== null && e !== null && !Number.isNaN(s) && !Number.isNaN(e) && e >= s) $('bu-total').value = String(e - s);
+                if (s !== null && e !== null && e < s) return show('The end reading is lower than the start reading.', true);
+                const total = val('bu-total'), biz = val('bu-business'), costs = val('bu-costs');
+                if (total === null || biz === null) return show('Enter the total and the business distance.');
+                if (Number.isNaN(total) || Number.isNaN(biz)) return show('Distances must be numbers of 0 or more.', true);
+                if (total === 0) return show('Total distance must be more than 0.', true);
+                if (biz > total) return show('Business distance is more than the total. Check that both cover the same period.', true);
+                const pct = biz / total * 100;
+                let html = row('Business use', `${fmt(pct, 1)}%`) + row('Personal use', `${fmt(100 - pct, 1)}%`);
+                if (costs !== null && !Number.isNaN(costs) && costs > 0) html += row('Business share of costs', fmt(costs * pct / 100, 2));
+                show(html);
+            }
+            document.querySelectorAll('article input').forEach((el) => el.addEventListener('input', run));
+            run();
+        })();
+        </script>

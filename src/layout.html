@@ -25,14 +25,14 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="{{OGTYPE}}">
-    <meta property="og:site_name" content="Odometer">
+    <meta property="og:site_name" content="Odo">
     <meta property="og:url" content="{{PAGE_URL}}">
     <meta property="og:title" content="{{TITLE}}">
     <meta property="og:description" content="{{DESCRIPTION}}">
     <meta property="og:image" content="https://odometer.pro/assets/og-default.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Odometer — simple mileage tracking, showing the monthly mileage and expense summary">
+    <meta property="og:image:alt" content="Odo: Mileage &amp; Expense Tracker, showing the monthly mileage and expense summary">
     <meta property="og:locale" content="en_US">
 
     <!-- Twitter -->
@@ -51,9 +51,9 @@
     <!-- Header -->
     <header class="site-header">
         <div class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-2 md:gap-6">
-            <a href="{{BASE}}" class="site-header-logo flex items-center gap-3 mr-auto md:mr-0" aria-label="Odometer home">
+            <a href="{{BASE}}" class="site-header-logo flex items-center gap-3 mr-auto md:mr-0" aria-label="Odo home">
                 <img src="{{BASE}}assets/icon-64.png" srcset="{{BASE}}assets/icon-64.png 64w, {{BASE}}assets/icon-96.png 96w" sizes="32px" alt="" width="32" height="32" class="w-8 h-8 rounded-lg">
-                <span class="text-lg font-extrabold tracking-tight">Odo<span class="font-normal text-gray-400">meter</span></span>
+                <span class="text-lg font-extrabold tracking-tight">Odo</span>
             </a>
 
             <!-- Phones: the same links behind a button. A <details> opens and
@@ -94,11 +94,11 @@
     <!-- Footer -->
     <footer class="pt-16 pb-10 px-6 border-t border-white/5">
         <div class="max-w-5xl mx-auto">
-            <div class="grid gap-10 md:grid-cols-4 mb-12">
+            <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-5 mb-12">
                 <div class="md:col-span-1">
                     <div class="flex items-center gap-3 mb-4">
                         <img src="{{BASE}}assets/icon-64.png" srcset="{{BASE}}assets/icon-64.png 64w, {{BASE}}assets/icon-96.png 96w" sizes="32px" alt="" width="32" height="32" class="w-8 h-8 rounded-lg" loading="lazy">
-                        <span class="text-lg font-extrabold tracking-tight">Odo<span class="font-normal text-gray-400">meter</span></span>
+                        <span class="text-lg font-extrabold tracking-tight">Odo</span>
                     </div>
                     <p class="text-gray-500 text-sm leading-relaxed max-w-xs">
                         A simple mileage log for people who drive for work. Paper simplicity,
@@ -123,14 +123,24 @@
                         <li><a href="{{BASE}}mileage-tracker-without-gps/" class="inline-block py-1.5 text-gray-500 hover:text-gray-300 transition-colors">Tracker without GPS</a></li>
                         <li><a href="{{BASE}}mileage-log-for-rideshare-drivers/" class="inline-block py-1.5 text-gray-500 hover:text-gray-300 transition-colors">For rideshare drivers</a></li>
                         <li><a href="{{BASE}}what-is-an-odometer/" class="inline-block py-1.5 text-gray-500 hover:text-gray-300 transition-colors">What is an odometer</a></li>
-                        <li><a href="{{BASE}}odometer-calculator/" class="inline-block py-1.5 text-gray-500 hover:text-gray-300 transition-colors">Odometer calculator</a></li>
                         <li><a href="{{BASE}}how-to-tell-mileage-without-odometer/" class="inline-block py-1.5 text-gray-500 hover:text-gray-300 transition-colors">Mileage without an odometer</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xs font-semibold uppercase tracking-widest text-gray-300 mb-4">Tools &amp; printables</h3>
+                    <ul class="space-y-1 text-sm">
+                        <li><a href="{{BASE}}odometer-calculator/" class="inline-block py-1.5 text-gray-500 hover:text-gray-300 transition-colors">Odometer calculator</a></li>
+                        <li><a href="{{BASE}}business-use-percentage-calculator/" class="inline-block py-1.5 text-gray-500 hover:text-gray-300 transition-colors">Business-use calculator</a></li>
+                        <li><a href="{{BASE}}fuel-economy-calculator/" class="inline-block py-1.5 text-gray-500 hover:text-gray-300 transition-colors">Fuel economy calculator</a></li>
+                        <li><a href="{{BASE}}mileage-log-template/" class="inline-block py-1.5 text-gray-500 hover:text-gray-300 transition-colors">Printable mileage log</a></li>
+                        <li><a href="{{BASE}}car-maintenance-log/" class="inline-block py-1.5 text-gray-500 hover:text-gray-300 transition-colors">Car maintenance log</a></li>
                     </ul>
                 </div>
 
                 <div>
                     <h3 class="text-xs font-semibold uppercase tracking-widest text-gray-300 mb-4">Company</h3>
                     <ul class="space-y-1 text-sm">
+                        <li><a href="{{BASE}}about/" class="inline-block py-1.5 text-gray-500 hover:text-gray-300 transition-colors">About</a></li>
                         <li><a href="{{BASE}}support/" class="inline-block py-1.5 text-gray-500 hover:text-gray-300 transition-colors">Support</a></li>
                         <li><a href="{{BASE}}privacy/" class="inline-block py-1.5 text-gray-500 hover:text-gray-300 transition-colors">Privacy policy</a></li>
                         <li><a href="{{BASE}}terms/" class="inline-block py-1.5 text-gray-500 hover:text-gray-300 transition-colors">Terms of service</a></li>
@@ -143,12 +153,12 @@
                 <p class="text-gray-600 text-xs leading-relaxed">
                     Google Play and the Google Play logo are trademarks of Google LLC.
                     Android&trade; is a trademark of Google LLC.
-                    Odometer is not affiliated with, or endorsed by, the IRS or any other tax authority
+                    Odo is not affiliated with, or endorsed by, the IRS or any other tax authority
                     &mdash; check the current mileage rate and record-keeping rules for your country
                     before filing.
                 </p>
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-gray-600">
-                    <p>&copy; 2026 NeuEra Apps LLC &middot; Odometer is a product of NeuEra</p>
+                    <p>&copy; 2026 NeuEra Apps LLC &middot; Odo is a product of NeuEra</p>
                     <p>
                         <a href="https://reddit.com/u/rustteen" target="_blank" rel="noopener noreferrer" class="hover:text-gray-400 transition-colors">Reddit</a>
                         &middot; odometer.pro
