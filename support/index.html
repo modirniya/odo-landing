@@ -290,6 +290,42 @@
                                 </p>
                             </div>
                         </details>
+                        <details class="faq-item" id="two-mileage-rates-2026">
+                            <summary class="faq-q">How do I handle the two IRS mileage rates for 2026?</summary>
+                            <div class="faq-a">
+                                <p style="margin-bottom: 0.75rem">
+                                    The IRS business rate changed in the middle of 2026. It is 72.5 cents a mile for
+                                    January 1 to June 30, and 76 cents a mile for July 1 to December 31. Odo uses one
+                                    rate for a whole report, so make one report for each half of the year.
+                                </p>
+                                <ol style="list-style: decimal; margin: 0.75rem 0; padding-left: 1.5rem">
+                                    <li>In Odo, open Settings &rarr; Units &amp; Currency. Under Tax &amp; Reports, tap
+                                        Mileage deduction rate, enter 0.725 and tap Save.</li>
+                                    <li>Go back to Settings &rarr; Export Data. Choose PDF mileage log, then Custom. Set
+                                        From to January 1, 2026 and To to June 30, 2026. Tap Export PDF.</li>
+                                    <li>Change the rate to 0.76 and tap Save.</li>
+                                    <li>Export a second PDF, from July 1 to December 31, 2026.</li>
+                                    <li>Add the two estimated deductions together. If you use more than one vehicle, do
+                                        this for each one.</li>
+                                </ol>
+                                <p style="margin-bottom: 0.75rem">
+                                    <strong>On version 26.11.3 or older</strong> (Settings shows your version), a PDF
+                                    with more than about 25 business trips may not finish. Update Odo if you can.
+                                    Otherwise, choose CSV in steps 2 and 4 and skip the rate changes. Near the end of
+                                    each file, find Business Distance. Multiply the first half's miles by 0.725 and the
+                                    second half's by 0.76, then add the two.
+                                </p>
+                                <p style="margin-bottom: 0.75rem">
+                                    For example, 10,000 business miles in each half is $7,250 plus $7,600, or $14,850.
+                                </p>
+                                <p style="margin-bottom: 0.75rem">
+                                    The estimate in Insights also uses one rate, so its 2026 figure won't match this
+                                    total. Odo's deduction is an estimate, not tax advice. Check the rates at
+                                    <a class="text-primary-400 hover:text-primary-300 underline underline-offset-2" href="https://www.irs.gov/tax-professionals/standard-mileage-rates">irs.gov</a>,
+                                    and ask a tax professional whether you can use them.
+                                </p>
+                            </div>
+                        </details>
                         <details class="faq-item">
                             <summary class="faq-q">What is Odo Cloud?</summary>
                             <div class="faq-a">
@@ -449,6 +485,20 @@
         </div>
     </footer>
 
+    <script>
+        /* A link to one answer (/support/#id) opens that answer. */
+        (function () {
+            function openLinkedAnswer() {
+                const el = location.hash && document.getElementById(location.hash.slice(1));
+                if (el && el.matches('details.faq-item')) {
+                    el.open = true;
+                    el.scrollIntoView();
+                }
+            }
+            openLinkedAnswer();
+            window.addEventListener('hashchange', openLinkedAnswer);
+        })();
+    </script>
     <script>
         /**
          * Support form submission.
